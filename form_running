@@ -1,193 +1,43 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inscription à la course</title>
-<style>
-  :root {
-    --bg: #eef3f1;
-    --surface: #ffffff;
-    --text: #14302b;
-    --muted: #5b716c;
-    --line: #c9d8d3;
-    --accent: #0e6b5c;
-    --accent-text: #ffffff;
-    --error: #b3261e;
-    --ok-bg: #dff2ea;
-    color-scheme: light;
-  }
-  :root:not([data-theme="light"]) {
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f1c19;
-      --surface: #172824;
-      --text: #e6f0ed;
-      --muted: #9bb1ab;
-      --line: #2c423d;
-      --accent: #4cc2a9;
-      --accent-text: #07201b;
-      --error: #ff8a80;
-      --ok-bg: #1d3a32;
-      color-scheme: dark;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 24px 16px;
-    background: var(--bg);
-    color: var(--text);
-    font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
-    line-height: 1.5;
-  }
-  main {
-    width: 100%;
-    max-width: 480px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 32px 28px;
-  }
-  h1 { margin: 0 0 4px; font-size: 1.6rem; letter-spacing: -0.01em; }
-  p.lead { margin: 0 0 24px; color: var(--muted); }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  @media (max-width: 420px) { .row { grid-template-columns: 1fr; } }
-  .field { margin-bottom: 18px; }
-  label, legend { display: block; font-weight: 600; margin-bottom: 6px; padding: 0; }
-  input[type="text"], input[type="email"] {
-    width: 100%;
-    padding: 11px 12px;
-    font: inherit;
-    color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
-  input:focus-visible, button:focus-visible, .distance input:focus-visible + span {
-    outline: 3px solid var(--accent);
-    outline-offset: 2px;
-  }
-  fieldset { border: 0; margin: 0 0 22px; padding: 0; }
-  .distances { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  @media (max-width: 420px) { .distances { grid-template-columns: 1fr; } }
-  .distance { position: relative; }
-  .distance input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
-  .distance span {
-    display: block;
-    text-align: center;
-    padding: 12px 8px;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    font-weight: 600;
-  }
-  .distance input:checked + span {
-    background: var(--accent);
-    color: var(--accent-text);
-    border-color: var(--accent);
-  }
-  button[type="submit"] {
-    width: 100%;
-    padding: 13px;
-    font: inherit;
-    font-weight: 700;
-    color: var(--accent-text);
-    background: var(--accent);
-    border: 0;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  button[disabled] { opacity: 0.6; cursor: wait; }
-  #message { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; }
-  #message.ok { display: block; background: var(--ok-bg); }
-  #message.err { display: block; color: var(--error); border: 1px solid var(--error); }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mes pas du jour</title>
+  <style>
+    body { font-family: sans-serif; max-width: 360px; margin: 40px auto; }
+    input, button { width: 100%; padding: 10px; margin-bottom: 12px; font-size: 16px; box-sizing: border-box; }
+  </style>
 </head>
 <body>
-<main>
-  <h1>Inscription à la course</h1>
-  <p class="lead">Remplis le formulaire pour réserver ta place.</p>
-
-  <form id="form" novalidate>
-    <div class="row">
-      <div class="field">
-        <label for="prenom">Prénom</label>
-        <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
-      </div>
-      <div class="field">
-        <label for="nom">Nom</label>
-        <input type="text" id="nom" name="nom" autocomplete="family-name" required>
-      </div>
-    </div>
-
-    <div class="field">
-      <label for="email">Adresse e-mail</label>
-      <input type="email" id="email" name="email" autocomplete="email" required>
-    </div>
-
-    <fieldset>
-      <legend>Distance</legend>
-      <div class="distances">
-        <label class="distance"><input type="radio" name="distance" value="5 km" required><span>5 km</span></label>
-        <label class="distance"><input type="radio" name="distance" value="10 km"><span>10 km</span></label>
-        <label class="distance"><input type="radio" name="distance" value="Semi-marathon"><span>Semi-marathon</span></label>
-      </div>
-    </fieldset>
-
-    <button type="submit" id="submit">Je m’inscris</button>
-    <div id="message" role="status" aria-live="polite"></div>
+  <h1>🚶 Mes pas du jour</h1>
+  <form id="monForm">
+    <input type="text" name="prenom" placeholder="Prénom" required>
+    <input type="number" name="pas" placeholder="Nombre de pas" min="0" required>
+    <button type="submit">Envoyer</button>
   </form>
-</main>
+  <p id="resultat"></p>
 
-<script>
-  const WEBHOOK_URL = "https://medhallal.app.n8n.cloud/webhook-test/fd85f2f1-312b-42e6-bbb7-db70c42f4a1d";
+  <script>
+    const URL_WEBHOOK = "http://localhost:5678/webhook/pas";
 
-  const form = document.getElementById("form");
-  const btn = document.getElementById("submit");
-  const msg = document.getElementById("message");
-
-  function show(type, text) {
-    msg.className = type;
-    msg.textContent = text;
-  }
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const data = {
-      prenom: form.prenom.value.trim(),
-      nom: form.nom.value.trim(),
-      email: form.email.value.trim(),
-      distance: (form.distance.value || "")
-    };
-
-    if (!data.prenom || !data.nom) return show("err", "Indique ton prénom et ton nom.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) return show("err", "Saisis une adresse e-mail valide.");
-    if (!data.distance) return show("err", "Choisis une distance.");
-
-    btn.disabled = true;
-    btn.textContent = "Envoi en cours…";
-    msg.className = "";
-
-    try {
-      const res = await fetch(WEBHOOK_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      form.reset();
-      show("ok", "Merci " + data.prenom + ", ton inscription pour le " + data.distance + " est bien enregistrée.");
-    } catch (err) {
-      show("err", "L’envoi a échoué. Réessaie dans un instant.");
-    } finally {
-      btn.disabled = false;
-      btn.textContent = "Je m’inscris";
-    }
-  });
-</script>
+    document.getElementById("monForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(e.target));
+      data.pas = Number(data.pas);
+      const out = document.getElementById("resultat");
+      try {
+        const res = await fetch(URL_WEBHOOK, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data)
+        });
+        out.textContent = res.ok ? "Envoyé ✅" : "Erreur " + res.status;
+        if (res.ok) e.target.reset();
+      } catch (err) {
+        out.textContent = "Échec : " + err.message;
+      }
+    });
+  </script>
 </body>
 </html>
