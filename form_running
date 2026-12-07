@@ -144,8 +144,7 @@
 </main>
 
 <script>
-  // ⚠️ Remplace par l'URL de ton webhook n8n (Production URL)
-  const WEBHOOK_URL = "https://TON-INSTANCE-N8N/webhook/inscription-course";
+  const WEBHOOK_URL = "https://medhallal.app.n8n.cloud/webhook-test/fd85f2f1-312b-42e6-bbb7-db70c42f4a1d";
 
   const form = document.getElementById("form");
   const btn = document.getElementById("submit");
